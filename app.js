@@ -3972,10 +3972,17 @@ function boot(){
     else toast('브라우저 메뉴 → "홈 화면에 추가"로 설치할 수 있어요');
   });
 
-  /* 서비스워커 */
+  /* 서비스워커 — 네트워크 직통 갱신
+     · sw.js 를 HTTP 캐시에서 읽지 않고(updateViaCache: 'none') 열 때마다 새 버전을 확인한다(reg.update). */
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function(){
-      navigator.serviceWorker.register('sw.js').catch(function(){});
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function(reg){
+        try { reg.update(); } catch (e) {}
+        setInterval(function(){ try { reg.update(); } catch (e) {} }, 30 * 60 * 1000);
+        document.addEventListener('visibilitychange', function(){
+          if (document.visibilityState === 'visible') { try { reg.update(); } catch (e) {} }
+        });
+      }).catch(function(){});
     });
   }
 

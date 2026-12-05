@@ -1996,7 +1996,7 @@ function refreshStats(){
 }
 
 /* ---------------------------------------------------------------- 5. 루프 · 내보내기 */
-var API_URL = 'https://stock-dashboard-live-bice.vercel.app/api/content-ai';
+var API_URL = 'https://fox-api.hwen21c.workers.dev/api/content-ai';
 
 function planLoop(){
   var BPB = beatsPerBar();
